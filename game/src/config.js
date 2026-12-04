@@ -5,6 +5,7 @@ export const GAME_CONFIG = {
   minGraftLength: 2,
   maxGraftLength: 3,
   minWordLength: 4,
+  maxWordLength: 9,
   sandwichMultiplier: 2,
   longWordBonusAt: 6,
   longWordBonusPts: 15,

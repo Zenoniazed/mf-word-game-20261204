@@ -360,7 +360,7 @@ export function renderRulesModal() {
             <div class="rule-num">1</div>
             <div>
               <h3>SLICE THE ANCHOR</h3>
-              <p>Pick 2 or 3 consecutive gold letters from the current Anchor Word. A 3-letter slice adds <strong>+18 bonus points</strong>.</p>
+              <p>Pick 2 or 3 consecutive gold letters from the current Anchor Word. A 3-letter slice adds <strong>+12 bonus points</strong>.</p>
             </div>
           </div>
           <div class="rule-item">

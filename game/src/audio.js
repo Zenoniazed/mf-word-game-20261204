@@ -1,4 +1,4 @@
-// Zero-asset procedural Web Audio API sound effects for tactile letterpress feel.
+// Zero-asset procedural Web Audio API synthesizer for tactile letterpress sounds.
 
 export function createAudioEngine() {
   let ctx = null;

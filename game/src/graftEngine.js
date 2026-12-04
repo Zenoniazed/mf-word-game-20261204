@@ -10,8 +10,8 @@ function makeTile(letter, kind = 'normal') {
   return {
     id: `tile-${nextTileUid++}`,
     letter,
-    kind, // 'normal' | 'brass' (2x letter) | 'wild' (any letter)
-    points: kind === 'wild' ? 4 : (LETTER_POINTS[letter] || 2),
+    kind,
+    points: kind === 'wild' ? 4 : (LETTER_POINTS[letter] || 1),
   };
 }
 
@@ -20,8 +20,6 @@ function drawBagLetter(rng) {
 }
 
 export function generateSolvableRack(anchorWord, usedWords, rng, bonusWild = false) {
-  // Gather candidate targets across valid 2- and 3-letter slices of anchorWord
-  // so every turn guarantees multiple natural words including at least one Sandwich Fuse.
   const sandwichTargets = [];
   const otherTargets = [];
 
@@ -57,14 +55,12 @@ export function generateSolvableRack(anchorWord, usedWords, rng, bonusWild = fal
     letters.push(drawBagLetter(rng));
   }
 
-  // Deterministic Fisher-Yates shuffle
   for (let i = letters.length - 1; i > 0; i--) {
     const j = Math.floor(rng() * (i + 1));
     [letters[i], letters[j]] = [letters[j], letters[i]];
   }
 
-  // Assign one Blue Brass 2x tile on a medium/high-value letter
-  let brassIdx = letters.findIndex((ch) => (LETTER_POINTS[ch] || 2) >= 3);
+  let brassIdx = letters.findIndex((ch) => (LETTER_POINTS[ch] || 1) >= 3);
   if (brassIdx === -1) brassIdx = 0;
 
   const rack = letters.map((ch, idx) => makeTile(ch, idx === brassIdx ? 'brass' : 'normal'));
@@ -94,8 +90,8 @@ export function createRunState(seedValue, seedLabel = 'Custom Run') {
     anchorWord: seedWord,
     graftStart: defaultStart,
     graftLen: 2,
-    insertSide: 'left', // 'left' | 'right'
-    leftTiles: [], // { tileId, letter, kind, points }
+    insertSide: 'left',
+    leftTiles: [],
     rightTiles: [],
     rack,
     usedWords,
@@ -201,7 +197,6 @@ export function placeLetterByChar(state, rawChar) {
   const ch = rawChar.toUpperCase();
   if (!/^[A-Z]$/.test(ch)) return false;
 
-  // Prefer exact normal/brass match, then fallback to wild tile.
   const exact = state.rack.find((t) => t.kind !== 'wild' && t.letter === ch && !isTileUsedInCompose(state, t.id));
   if (exact) {
     return placeRackTile(state, exact.id);
@@ -272,7 +267,6 @@ export function evaluateCandidate(state) {
     return { valid: false, word, reason: `"${word}" is not in the WordGraft press lexicon.` };
   }
 
-  // Score calculation
   let basePts = 0;
   for (const ch of graft) basePts += (LETTER_POINTS[ch] || 1) + 1;
   for (const t of [...state.leftTiles, ...state.rightTiles]) {
@@ -287,7 +281,6 @@ export function evaluateCandidate(state) {
   const multiplier = isSandwich ? Math.min(4, GAME_CONFIG.sandwichMultiplier + state.fuseStreak) : 1;
   const wordScore = (basePts + bonusPts) * multiplier;
 
-  // Check newly completed goals
   const newGoals = [];
   if (isSandwich && !state.completedGoals.has('sandwich')) newGoals.push('sandwich');
   if (word.length >= GAME_CONFIG.longWordBonusAt && !state.completedGoals.has('longWord')) newGoals.push('longWord');

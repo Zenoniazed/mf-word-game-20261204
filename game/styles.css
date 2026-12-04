@@ -50,7 +50,6 @@ html, body {
   position: relative;
 }
 
-/* Shared cards & buttons */
 .card {
   background: var(--paper-card);
   border: 2px solid var(--border);
@@ -151,7 +150,7 @@ html, body {
 .pill-cobalt { background: var(--cobalt-pale); color: #164479; border: 1.5px solid var(--cobalt); }
 .pill-sage { background: var(--sage-pale); color: #105c3f; border: 1.5px solid var(--sage); }
 
-/* TITLE SCREEN */
+/* Title Screen */
 .title-layout {
   flex: 1;
   display: grid;
@@ -389,7 +388,6 @@ html, body {
   flex: 1;
 }
 
-/* Rules panel on title screen */
 .rules-panel {
   padding: 24px 26px;
   display: flex;
@@ -502,7 +500,7 @@ kbd {
   margin-right: 4px;
 }
 
-/* PLAY SCREEN */
+/* Play Screen */
 .top-hud {
   display: flex;
   align-items: center;
@@ -686,7 +684,6 @@ kbd {
   color: #8c5200;
 }
 
-/* Non-overlapping in-flow celebration ribbon */
 .fuse-banner {
   display: inline-flex;
   align-items: center;
@@ -710,7 +707,6 @@ kbd {
   box-shadow: 0 4px 14px rgba(28, 124, 87, 0.28);
 }
 
-/* Compose Tray */
 .compose-bed {
   background: var(--ink);
   border-radius: 14px;
@@ -874,26 +870,6 @@ kbd {
   color: #9eb0c9;
 }
 
-/* Celebration Fuse Banner */
-.fuse-banner {
-  position: absolute;
-  top: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: linear-gradient(90deg, #cf452d 0%, #e08d16 50%, #cf452d 100%);
-  color: #fff;
-  padding: 10px 24px;
-  border-radius: 999px;
-  border: 2.5px solid #fff3c4;
-  box-shadow: 0 8px 24px rgba(207, 69, 45, 0.42);
-  font-size: 16px;
-  font-weight: 900;
-  letter-spacing: 0.04em;
-  z-index: 15;
-  white-space: nowrap;
-}
-
-/* Rack & Action bar */
 .rack-area {
   display: flex;
   flex-direction: column;
@@ -965,7 +941,6 @@ kbd {
   gap: 8px;
 }
 
-/* Sidebar */
 .sidebar {
   display: flex;
   flex-direction: column;
@@ -1065,7 +1040,7 @@ kbd {
   font-weight: 700;
 }
 
-/* END SCREEN */
+/* End Screen */
 .end-layout {
   flex: 1;
   display: grid;
@@ -1209,7 +1184,6 @@ kbd {
   font-weight: 900;
 }
 
-/* Modal */
 .modal-backdrop {
   position: absolute;
   inset: 0;
@@ -1230,7 +1204,6 @@ kbd {
   gap: 14px;
 }
 
-/* Wild letter picker */
 .wild-picker {
   display: grid;
   grid-template-columns: repeat(9, 1fr);
@@ -1252,7 +1225,6 @@ kbd {
   background: var(--gold-bright);
 }
 
-/* Spark particles */
 .spark-layer {
   position: absolute;
   inset: 0;

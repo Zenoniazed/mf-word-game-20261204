@@ -33,7 +33,7 @@ function saveBestScore(score) {
   try {
     window.localStorage.setItem(STORAGE_KEY, String(score));
   } catch {
-    // Ignore storage restriction in sandboxed environments.
+    // Ignore storage limits in sandboxed frames.
   }
 }
 
